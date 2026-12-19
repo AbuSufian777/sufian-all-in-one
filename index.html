@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sufian All-in-One — All Projects, One Place</title>
+<meta name="description" content="GameLoot, ShikhaPath, ElakaReport, KrishiSathi, Hope Atlas, games and tools by Abu Sufian in one app.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#0d0d0f;color:#f5f5f5}
+a{color:#ff6b6b}header{padding:28px 18px;background:linear-gradient(135deg,#3a0008,#12060a 60%,#000);border-bottom:3px solid #e11}
+h1{margin:0;font-size:clamp(28px,6vw,48px)}h1 span{color:#ff2a3c}.wrap{max-width:980px;margin:auto;padding:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button,.btn{background:#e11;color:#fff;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:600;min-height:44px}
+button[aria-selected="true"]{background:#fff;color:#b3001b}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffb3ba;outline-offset:2px}
+.panel{background:#17171c;border:1px solid #333;border-radius:18px;padding:20px;margin:14px 0}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0d0d0f;color:#fff;margin:6px 0 12px}
+label{font-weight:600}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tile{background:#1e1e24;border:1px solid #3a3a44;border-radius:14px;padding:16px}
+#memGrid{display:grid;grid-template-columns:repeat(4,70px);gap:10px}.card{height:70px;font-size:30px;background:#26262e}
+.gift{background:linear-gradient(135deg,#e11,#7a0010);border-radius:18px;padding:28px;text-align:center}
+canvas{max-width:100%;background:#111;border-radius:12px}footer{padding:24px;text-align:center;color:#bbb}
+.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:#fff;color:#000;padding:8px;z-index:9}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><h1>Sufian <span>All-in-One</span></h1>
+<p id="tagline">All my projects in one place — LinkShield BD stays separate.</p>
+<button id="langBtn" type="button">বাংলা</button>
+<p><a href="https://abusufian777.github.io/linkshield-bd/" rel="noopener noreferrer">🛡️ LinkShield BD (separate flagship) ↗</a></p></div></header>
+<main class="wrap" id="main">
+<nav aria-label="Modules">
+<button data-tab="home" aria-selected="true">🏠 Home</button><button data-tab="gameloot" aria-selected="false">🎮 GameLoot</button>
+<button data-tab="shikha" aria-selected="false">🎓 ShikhaPath</button><button data-tab="elaka" aria-selected="false">🏘️ ElakaReport</button>
+<button data-tab="krishi" aria-selected="false">🌾 KrishiSathi</button><button data-tab="hope" aria-selected="false">💡 Hope Atlas</button>
+<button data-tab="shieldflow" aria-selected="false">🤖 ShieldFlow</button><button data-tab="games" aria-selected="false">🕹️ Games</button>
+<button data-tab="tools" aria-selected="false">🧰 Tools</button><button data-tab="repos" aria-selected="false">💻 Code Repos</button>
+</nav>
+
+<section class="panel" id="panel-home"><h2>Everything merged into one project</h2>
+<div class="grid">
+<div class="tile"><h3>🎮 GameLoot BD</h3><p>Claim free games daily + fake-link checker.</p></div>
+<div class="tile"><h3>🎓 ShikhaPath BD</h3><p>GPA calculator and study routine.</p></div>
+<div class="tile"><h3>🏘️ ElakaReport BD</h3><p>Report local problems, saved on your device.</p></div>
+<div class="tile"><h3>🌾 KrishiSathi BD</h3><p>Crop and poultry guidance with safeguards.</p></div>
+<div class="tile"><h3>💡 Hope Projects Atlas</h3><p>29 verified student project ideas, searchable.</p></div>
+<div class="tile"><h3>🤖 ShieldFlow Agent</h3><p>Automation workflow templates.</p></div>
+<div class="tile"><h3>🕹️ Games</h3><p>Memory cards, typing test, Flappy Chicken.</p></div>
+<div class="tile"><h3>🧰 Tools</h3><p>Gift cards, tasks, weather, passwords, expenses.</p></div>
+</div></section>
+
+<section class="panel" id="panel-gameloot" hidden><h2>🎮 GameLoot BD — Claim free games daily</h2>
+<p>Official free-game pages:</p><ul>
+<li><a href="https://store.epicgames.com/en-US/free-games" rel="noopener noreferrer">Epic Games free games ↗</a> (new every Thursday)</li>
+<li><a href="https://store.steampowered.com/specials" rel="noopener noreferrer">Steam specials ↗</a></li>
+<li><a href="https://www.gog.com/en/games?priceRange=0,0" rel="noopener noreferrer">GOG free games ↗</a></li>
+<li><a href="https://gaming.amazon.com/home" rel="noopener noreferrer">Prime Gaming ↗</a> (needs paid Prime)</li></ul>
+<label for="glInput">Check a game/prize link before you trust it</label>
+<input id="glInput" placeholder="Paste link, e.g. bkash-free-game.xyz">
+<button id="glCheck" type="button">Check link</button><div id="glResult" aria-live="polite"></div></section>
+
+<section class="panel" id="panel-shikha" hidden><h2>🎓 ShikhaPath BD</h2>
+<label for="gpaInput">Subject marks (comma separated, out of 100)</label>
+<input id="gpaInput" placeholder="85, 78, 92, 66"><button id="gpaBtn" type="button">Calculate GPA</button>
+<p id="gpaResult" aria-live="polite"></p>
+<label for="routineHours">Study hours per day</label><input id="routineHours" type="number" min="1" max="8" value="3">
+<button id="routineBtn" type="button">Make routine</button><p id="routineResult"></p></section>
+
+<section class="panel" id="panel-elaka" hidden><h2>🏘️ ElakaReport BD</h2>
+<p>Reports are saved only on this device. This does <strong>not</strong> submit anything to any authority.</p>
+<label>Category</label><select id="repCat"><option>Road</option><option>Water</option><option>Electricity</option><option>Waste</option><option>Safety</option><option>Other</option></select>
+<label>Area</label><input id="repArea" placeholder="e.g. Matuail, Jatrabari">
+<label>Description</label><textarea id="repDesc" rows="3"></textarea>
+<button id="reportBtn" type="button">Save report</button><ul id="reportList"></ul></section>
+
+<section class="panel" id="panel-krishi" hidden><h2>🌾 KrishiSathi BD</h2>
+<label>What is the problem with?</label><select id="krishiKind"><option value="leaf">Crop leaves</option><option value="poultry">Poultry</option><option value="soil">Soil / water</option></select>
+<label>Sign</label><select id="krishiSign"><option value="yellow">Leaves turning yellow</option><option value="spots">Spots on leaves</option><option value="sick">Birds look sick</option><option value="egg">Egg production dropped</option><option value="dry">Soil too dry</option><option value="wet">Soil too wet</option></select>
+<button id="krishiBtn" type="button">Get guidance</button><p id="krishiResult" aria-live="polite"></p></section>
+
+<section class="panel" id="panel-hope" hidden><h2>💡 Hope Projects Atlas</h2>
+<label>Search</label><input id="hopeQ" placeholder="Search projects…">
+<label>Category</label><select id="hopeCat"><option>All</option><option>Agriculture</option><option>Education</option><option>Civic</option><option>Finance</option><option>Community</option><option>Health</option><option>Accessibility</option></select>
+<p id="hopeCount"></p><ul id="hopeList"></ul>
+<p>29 verified names. 15 more showcase names are not yet verified, so they are not invented here.</p></section>
+
+<section class="panel" id="panel-shieldflow" hidden><h2>🤖 ShieldFlow Agent</h2>
+<p>Ready-made automation workflow templates (n8n-style), inactive by default, placeholders only:</p><ul>
+<li><strong>01</strong> Messenger/Telegram scam-link guard</li>
+<li><strong>02</strong> Smart appointment and reminder</li>
+<li><strong>03</strong> Daily digest / health check</li>
+<li><strong>04</strong> Form-to-Sheet intake guard</li></ul>
+<p><a href="https://github.com/AbuSufian777/shieldflow-agent" rel="noopener noreferrer">Open ShieldFlow Agent repository ↗</a></p></section>
+
+<section class="panel" id="panel-games" hidden><h2>🕹️ Games</h2>
+<h3>Memory Card Game</h3><div id="memGrid"></div><p id="memStatus"></p><button id="memNew" type="button">New game</button>
+<h3>Typing Speed Test</h3><p id="typeText"></p><label>Type here</label><input id="typeInput" autocomplete="off">
+<p id="typeResult">Start typing…</p><button id="typeReset" type="button">Reset</button>
+<h3>Flappy Chicken</h3><canvas id="flappyCanvas" width="360" height="200" aria-label="Flappy Chicken game canvas"></canvas>
+<p id="flappyStatus">Press Start, then tap canvas / Space.</p><button id="flappyStart" type="button">Start Flappy</button></section>
+
+<section class="panel" id="panel-tools" hidden><h2>🧰 Tools</h2>
+<h3>🎁 Gift Card Maker</h3><div class="row"><div><label>To</label><input id="giftTo"></div><div><label>From</label><input id="giftFrom"></div></div>
+<label>Message</label><input id="giftMsg"><button id="giftBtn" type="button">Make card</button><div id="giftPreview"></div>
+<h3>📚 StudyMate tasks</h3><label>New task</label><input id="taskInput"><button id="taskBtn" type="button">Add task</button><ul id="taskList"></ul>
+<h3>🌦️ Weather</h3><label>City</label><input id="weatherCity" placeholder="Dhaka"><button id="weatherBtn" type="button">Get weather</button><p id="weatherResult"></p>
+<h3>🔐 Password Generator</h3><label>Length</label><input id="pwLen" type="number" min="8" max="64" value="16">
+<label><input type="checkbox" id="pwSym" checked style="width:auto"> Include symbols</label><br>
+<input id="pwOut" readonly aria-label="Generated password"><button id="pwBtn" type="button">Generate</button> <button id="pwCopy" type="button">Copy</button>
+<h3>💸 Expense Tracker</h3><div class="row"><div><label>Name</label><input id="expName"></div><div><label>Amount (৳)</label><input id="expAmt" type="number" min="0"></div></div>
+<button id="expBtn" type="button">Add expense</button><p id="expTotal"></p><ul id="expList"></ul></section>
+
+<section class="panel" id="panel-repos" hidden><h2>💻 Code repositories</h2><ul>
+<li><a href="https://github.com/AbuSufian777/c-programming-practice" rel="noopener noreferrer">C Programming Practice ↗</a></li>
+<li><a href="https://github.com/AbuSufian777/python-mini-projects" rel="noopener noreferrer">Python Mini Projects ↗</a></li>
+<li><a href="https://github.com/AbuSufian777/student-management-system" rel="noopener noreferrer">Student Management System ↗</a></li>
+<li><a href="https://github.com/AbuSufian777/ai-cybersecurity-learning" rel="noopener noreferrer">AI &amp; Cybersecurity Learning ↗</a></li>
+<li><a href="https://github.com/AbuSufian777/gameloot-bd" rel="noopener noreferrer">GameLoot BD ↗</a> · <a href="https://github.com/AbuSufian777/shikha-path-bd" rel="noopener noreferrer">ShikhaPath ↗</a> · <a href="https://github.com/AbuSufian777/elaka-report-bd" rel="noopener noreferrer">ElakaReport ↗</a> · <a href="https://github.com/AbuSufian777/krishi-sathi-bd" rel="noopener noreferrer">KrishiSathi ↗</a> · <a href="https://github.com/AbuSufian777/hope-projects-atlas" rel="noopener noreferrer">Hope Atlas ↗</a></li>
+</ul></section>
+</main>
+<footer><p id="privacy">Privacy: your data stays in this browser only. No tracking, no account.</p>
+<p>Made by <a href="https://github.com/AbuSufian777" rel="noopener noreferrer">Abu Sufian</a> · LinkShield BD remains a separate flagship project.</p></footer>
+<script src="app.js"></script></body></html>
